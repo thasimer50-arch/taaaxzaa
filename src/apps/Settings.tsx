@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon, type IconName } from '../components/Icon';
-import { ConfirmDialog, Modal } from '../components/Modal';
+import { ConfirmDialog } from '../components/Modal';
 import { playSound } from '../os/audio';
 import { exportBackup, importBackup, resetLocalData, type ImportResult } from '../os/backup';
 import { ACCENT_PRESETS, WALLPAPERS } from '../os/defaults';
@@ -14,7 +14,7 @@ import {
   registerAccount,
   syncNow
 } from '../os/sync';
-import type { CursorStyle, IconPack, IconSize, OsWindow, ThemeMode, WallpaperSetting } from '../os/types';
+import type { CursorStyle, IconPack, IconSize, OsWindow, ThemeMode } from '../os/types';
 
 type Section = 'account' | 'appearance' | 'desktop' | 'taskbar' | 'widgets' | 'sounds' | 'backup' | 'system';
 
@@ -79,11 +79,6 @@ function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) =
 }
 
 export function SettingsApp({ win }: { win: OsWindow }) {
-  const settings = useStore((s) => s.settings);
-  const user = useStore((s) => s.user);
-  const sync = useStore((s) => s.sync);
-  const updateSettings = useStore((s) => s.updateSettings);
-  const setWallpaper = useStore((s) => s.setWallpaper);
   const openApp = useStore((s) => s.openApp);
 
   const initial = (win.params?.section as Section | undefined) ?? 'account';
@@ -123,15 +118,7 @@ export function SettingsApp({ win }: { win: OsWindow }) {
         {section === 'sounds' ? <SoundsSection /> : null}
         {section === 'backup' ? <BackupSection /> : null}
         {section === 'system' ? (
-          <SystemSection
-            installPrompt={installPrompt}
-            openApp={openApp}
-            settings={settings}
-            user={user}
-            sync={sync}
-            updateSettings={updateSettings}
-            setWallpaper={setWallpaper}
-          />
+          <SystemSection installPrompt={installPrompt} openApp={openApp} />
         ) : null}
       </div>
     </div>
@@ -315,14 +302,6 @@ function AccountSection() {
         continuam locais neste dispositivo — use o backup para transferi-los.
       </p>
     </section>
-  );
-}
-
-function AccountAvatar() {
-  return (
-    <div className="account-avatar" aria-hidden="true">
-      <Icon name="user" size={18} />
-    </div>
   );
 }
 
@@ -757,15 +736,11 @@ function BackupSection() {
 /* ------------------------------- Sistema ------------------------------- */
 
 function SystemSection({
-  installPrompt
+  installPrompt,
+  openApp
 }: {
   installPrompt: { prompt: () => Promise<void> } | null;
   openApp: (id: string, params?: Record<string, unknown>) => string | null;
-  settings: ReturnType<typeof useStore.getState>['settings'];
-  user: ReturnType<typeof useStore.getState>['user'];
-  sync: ReturnType<typeof useStore.getState>['sync'];
-  updateSettings: ReturnType<typeof useStore.getState>['updateSettings'];
-  setWallpaper: ReturnType<typeof useStore.getState>['setWallpaper'];
 }) {
   const [usage, setUsage] = useState(() => fsUsage());
   const [installed, setInstalled] = useState(false);
