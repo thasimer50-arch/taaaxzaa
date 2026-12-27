@@ -36,7 +36,7 @@ export function CompatApp() {
         <div className="set-section">
           <h3>Como cada categoria executa</h3>
           <div className="grid-cards">
-            {modes.map(([mode, label]) => (
+            {modes.map(([mode]) => (
               <div key={mode} className="store-card">
                 <div className="store-card-head">
                   <span className={RUN_CHIP[mode]}>{RUN_LABEL[mode]}</span>

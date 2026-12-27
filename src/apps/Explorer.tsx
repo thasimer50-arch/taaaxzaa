@@ -121,7 +121,6 @@ export function ExplorerApp({ win }: { win: OsWindow }) {
 
   const selected = selectedId ? fsNode(selectedId) ?? null : null;
   const currentFolder = fsNode(folderId);
-  const trashDropped = useRef(0);
 
   const navigate = (id: string) => {
     setFolderId(id);
