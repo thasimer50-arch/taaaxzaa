@@ -412,7 +412,10 @@ export const useStore = create<OsStore>()(
             ...patch,
             taskbar: { ...state.settings.taskbar, ...(patch.taskbar ?? {}) },
             widgets: { ...state.settings.widgets, ...(patch.widgets ?? {}) },
-            sounds: { ...state.settings.sounds, ...(patch.sounds ?? {}) }
+            sounds: { ...state.settings.sounds, ...(patch.sounds ?? {}) },
+            wallpaper: patch.wallpaper
+              ? ({ ...state.settings.wallpaper, ...patch.wallpaper } as WallpaperSetting)
+              : state.settings.wallpaper
           },
           touchedAt: Date.now()
         }));

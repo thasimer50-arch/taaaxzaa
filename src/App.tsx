@@ -13,8 +13,6 @@ import { initAccountSession, syncNow } from './os/sync';
 import { useStore } from './os/store';
 import { useUi } from './os/ui';
 
-const ACCENT_SOFT: Record<string, string> = {};
-
 function accentSoft(hex: string): string {
   const m = hex.replace('#', '');
   if (m.length !== 6) return 'rgba(255,122,47,0.18)';
