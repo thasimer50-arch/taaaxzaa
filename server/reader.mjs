@@ -72,6 +72,8 @@ function normalizeUrl(raw) {
   const input = String(raw || '').trim();
   if (!input) throw new ReaderError('missing_url', 400);
   let candidate = input;
+  const schemeMatch = candidate.match(/^([a-z][a-z0-9+.-]*):/i);
+  if (schemeMatch && !/^https?$/i.test(schemeMatch[1])) throw new ReaderError('unsupported_scheme', 400);
   if (!/^https?:\/\//i.test(candidate)) {
     const schemeHost = candidate.split('/')[0];
     if (schemeHost.includes('.') && !schemeHost.includes(' ')) candidate = `https://${candidate}`;
