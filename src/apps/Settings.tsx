@@ -55,7 +55,7 @@ function Seg<T extends string>({
       {options.map((o) => (
         <button
           key={o.value}
-          className={o.value === value ? 'on' : ''}
+          className={o.value === value ? 'active' : ''}
           onClick={() => onChange(o.value)}
           aria-pressed={o.value === value}
         >
@@ -100,7 +100,7 @@ export function SettingsApp({ win }: { win: OsWindow }) {
         {SECTIONS.map((s) => (
           <button
             key={s.id}
-            className={`set-nav-item ${section === s.id ? 'active' : ''}`}
+            className={section === s.id ? 'active' : ''}
             onClick={() => setSection(s.id)}
           >
             <Icon name={s.icon} size={16} />
@@ -357,7 +357,7 @@ function AppearanceSection() {
             {ACCENT_PRESETS.map((hex) => (
               <button
                 key={hex}
-                className={`acc-dot ${settings.accent.toLowerCase() === hex.toLowerCase() ? 'on' : ''}`}
+                className={`acc-dot ${settings.accent.toLowerCase() === hex.toLowerCase() ? 'active' : ''}`}
                 style={{ background: hex }}
                 aria-label={`Cor ${hex}`}
                 aria-pressed={settings.accent.toLowerCase() === hex.toLowerCase()}
@@ -382,18 +382,18 @@ function AppearanceSection() {
           {WALLPAPERS.map((wp) => (
             <button
               key={wp.id}
-              className={`wp-card ${settings.wallpaper.id === wp.id ? 'on' : ''}`}
+              className={`wp-card ${settings.wallpaper.id === wp.id ? 'active' : ''}`}
               onClick={() => setWallpaper(wp)}
               aria-pressed={settings.wallpaper.id === wp.id}
             >
               <span className="wp-swatch" style={{ backgroundImage: wp.value }} />
-              <span className="wp-name">{wp.name}</span>
+              <b>{wp.name}</b>
             </button>
           ))}
           {settings.wallpaper.kind === 'custom' ? (
-            <button className="wp-card on" aria-pressed="true" title={settings.wallpaper.name}>
+            <button className="wp-card active" aria-pressed="true" title={settings.wallpaper.name}>
               <span className="wp-swatch" style={{ backgroundImage: `url("${settings.wallpaper.value}")`, backgroundSize: 'cover' }} />
-              <span className="wp-name">Imagem importada</span>
+              <b>Imagem importada</b>
             </button>
           ) : null}
         </div>
@@ -773,7 +773,7 @@ function SystemSection({
         </Row>
         <Row title="Instalar como aplicativo" hint="Instala o Fênix na tela inicial/área de trabalho como PWA (quando o navegador permite).">
           {standalone ? (
-            <span className="badge ok">Executando como app instalado</span>
+            <span className="small-text" style={{ color: 'var(--accent)', fontWeight: 600 }}>Executando como app instalado</span>
           ) : installPrompt ? (
             <button className="btn primary" onClick={installPwa} disabled={installed}>
               <Icon name="download" size={14} /> {installed ? 'Solicitado' : 'Instalar Fênix'}
